@@ -267,6 +267,47 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 .pm-nav{background:linear-gradient(rgba(11,10,8,.93), rgba(11,10,8,.93)),url(imgs/marmol.webp) center/cover}
 footer{background:linear-gradient(rgba(11,10,8,.93), rgba(11,10,8,.96)),url(imgs/marmol.webp) center/cover}
 h2::after{border-top:none;height:2px;background:linear-gradient(90deg, var(--oro-claro), var(--acento) 55%, rgba(212,175,55,0))}
+
+/* Calendario «Programación del mes» — las noches de la casa en el calendario, con reserva */
+.calendario{margin-top:44px;border:1px solid var(--linea);background:linear-gradient(rgba(23,19,11,.88), rgba(23,19,11,.92)),url(imgs/marmol.webp) center/cover;padding:var(--espacio-tarjeta)}
+.cal-cab{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.cal-titulo{font-family:var(--fuente-titulo);font-weight:600;font-size:26px;margin:0}
+.cal-nav{display:flex;align-items:center;gap:12px}
+.cal-mes{font-weight:500;letter-spacing:2px;font-size:13px;text-transform:uppercase;color:var(--oro-claro);min-width:168px;text-align:center}
+.cal-btn{width:38px;height:38px;border:1px solid var(--linea);background:transparent;color:var(--texto);cursor:pointer;display:flex;align-items:center;justify-content:center;appearance:none;transition:border-color .25s cubic-bezier(0.22,1,0.36,1)}
+.cal-btn:hover{border-color:var(--acento)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;transition:opacity .25s cubic-bezier(0.22,1,0.36,1)}
+.cal-dow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--suave);text-align:center;padding:6px 0}
+.cal-dia{border:1px solid rgba(165,133,76,.35);min-height:74px;padding:6px 7px;background:rgba(11,10,8,.45);color:var(--suave);font:inherit;text-align:left;position:relative;appearance:none;width:100%}
+.cal-dia .num{font-size:14px;font-weight:500;color:var(--texto)}
+.cal-dia.fuera{opacity:.32}
+.cal-dia.evento{cursor:pointer;border-color:var(--linea)}
+.cal-dia .ev{display:block;margin-top:4px;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--oro-claro);line-height:1.35}
+.cal-dia.hoy{box-shadow:inset 0 0 0 1px var(--acento)}
+.cal-dia.hoy .num{color:var(--acento)}
+.cal-dia.sel{background:var(--acento);border-color:var(--acento)}
+.cal-dia.sel .num,.cal-dia.sel .ev{color:var(--tinta)}
+.cal-dia.sel::after{background:var(--tinta)}
+.cal-detalle{margin-top:18px;border-top:1px solid var(--linea);padding-top:16px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cal-detalle .txt{flex:1 1 340px}
+.cal-detalle .fecha{color:var(--oro-claro);letter-spacing:1.6px;font-size:12px;text-transform:uppercase;margin-bottom:6px}
+.cal-detalle h4{font-family:var(--fuente-titulo);font-size:22px;font-weight:600;margin:0 0 4px}
+.cal-detalle p{color:var(--suave);margin:0}
+.cal-resumen{margin:16px 0 0;padding:0;list-style:none;color:var(--suave)}
+.cal-resumen li{padding:3px 0}
+.cal-resumen strong{color:var(--texto)}
+.con-cal .cal-resumen{display:none}
+.cal-nota{margin-top:16px;color:var(--suave);font-size:14px}
+.cal-nota a{color:var(--oro-claro)}
+@media (max-width:640px){
+  .cal-dia{min-height:52px;padding:4px 5px}
+  .cal-dia .ev{display:none}
+  .cal-dia.evento::after{content:"";position:absolute;right:5px;bottom:5px;width:6px;height:6px;border-radius:50%;background:var(--acento)}
+  .cal-dia.sel::after{background:var(--tinta)}
+  .cal-mes{min-width:0;font-size:12px}
+  .cal-detalle .btn{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion: reduce){.cal-btn,.cal-grid{transition:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BarOrPub","name":"809 Lounge Restaurant & Grill","telephone":"+1-813-284-5300","address":{"@type":"PostalAddress","streetAddress":"3710 W Waters Ave","addressLocality":"Tampa","addressRegion":"FL","postalCode":"33614","addressCountry":"US"},"priceRange":"$$","url":"https://809loungetampa.com/"}
@@ -371,6 +412,39 @@ h2::after{border-top:none;height:2px;background:linear-gradient(90deg, var(--oro
         <h3>International Friday</h3>
         <p data-es="Su noche internacional: brindis, bar completo y los food trucks sirviendo durante la fiesta." data-en="Its international night: toasts, a full bar and the food trucks serving during the party.">Su noche internacional: brindis, bar completo y los food trucks sirviendo durante la fiesta.</p>
       </div>
+    </div>
+    <div class="calendario revela" id="calendario">
+      <div class="cal-cab">
+        <h3 class="cal-titulo" data-es="Programación del mes" data-en="Monthly schedule">Programación del mes</h3>
+        <div class="cal-nav">
+          <button type="button" class="cal-btn" id="cal-prev" aria-label="Mes anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="cal-mes" id="cal-mes">—</div>
+          <button type="button" class="cal-btn" id="cal-next" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-grid">
+        <div class="cal-dow" data-es="Lun" data-en="Mon">Lun</div>
+        <div class="cal-dow" data-es="Mar" data-en="Tue">Mar</div>
+        <div class="cal-dow" data-es="Mié" data-en="Wed">Mié</div>
+        <div class="cal-dow" data-es="Jue" data-en="Thu">Jue</div>
+        <div class="cal-dow" data-es="Vie" data-en="Fri">Vie</div>
+        <div class="cal-dow" data-es="Sáb" data-en="Sat">Sáb</div>
+        <div class="cal-dow" data-es="Dom" data-en="Sun">Dom</div>
+      </div>
+      <div class="cal-detalle">
+        <div class="txt">
+          <div class="fecha" id="cal-det-fecha" data-es="Cada semana" data-en="Every week">Cada semana</div>
+          <h4 id="cal-det-nombre" data-es="Las noches de la casa" data-en="The house nights">Las noches de la casa</h4>
+          <p id="cal-det-texto" data-es="Toca un día marcado para ver su evento: jueves Ladies Night, viernes International Friday y sábado Grandes Ligas. Son eventos privados del negocio: reserva tu asistencia con tiempo." data-en="Tap a marked day to see its event: Thursdays Ladies Night, Fridays International Friday and Saturdays Grandes Ligas. These are the venue's private events: book your spot ahead of time.">Toca un día marcado para ver su evento: jueves Ladies Night, viernes International Friday y sábado Grandes Ligas. Son eventos privados del negocio: reserva tu asistencia con tiempo.</p>
+        </div>
+        <a class="btn btn-dorado" id="cal-cta" href="tel:+18132845300" data-es="Reservar" data-en="Reserve">Reservar</a>
+      </div>
+      <ul class="cal-resumen">
+        <li><strong data-es="Jueves" data-en="Thursdays">Jueves</strong> · Ladies Night</li>
+        <li><strong data-es="Viernes" data-en="Fridays">Viernes</strong> · International Friday</li>
+        <li><strong data-es="Sábado" data-en="Saturdays">Sábado</strong> · Grandes Ligas — <span data-es="desde las 9 PM" data-en="from 9 PM">desde las 9 PM</span></li>
+      </ul>
+      <p class="cal-nota"><span data-es="Las noches de la casa se repiten cada semana. Los eventos especiales y los DJs invitados se anuncian en nuestro Instagram: " data-en="The house nights repeat every week. Special events and guest DJs are announced on our Instagram: ">Las noches de la casa se repiten cada semana. Los eventos especiales y los DJs invitados se anuncian en nuestro Instagram: </span><a href="https://www.instagram.com/809loungetampa" target="_blank" rel="noopener">@809loungetampa</a></p>
     </div>
   </div>
 </section>
@@ -811,6 +885,111 @@ try{ var s=localStorage.getItem('lang809'); if(s==='en'){ setLang('en'); } }catc
     }, {passive: true});
     carIrA(0);
   }
+</script>
+<script>
+/* Calendario «Programación del mes» del 809: proyecta las noches semanales de la casa sobre el mes visible */
+(function(){
+  var grid = document.getElementById('cal-grid');
+  var wrap = document.getElementById('calendario');
+  if (!grid || !wrap) return;
+  wrap.classList.add('con-cal');
+  var MESES = { es: ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
+                en: ['January','February','March','April','May','June','July','August','September','October','November','December'] };
+  var DIAS = { es: ['lunes','martes','miércoles','jueves','viernes','sábado','domingo'],
+               en: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] };
+  var EV = {
+    4: { nombre: 'Ladies Night', texto: { es: 'Ellas no pagan y su primer cóctel va por la casa. DJ en vivo, deportes en pantalla y especiales de la barra.', en: 'Ladies get in free and their first cocktail is on the house. Live DJ, sports on screen and bar specials.' } },
+    5: { nombre: 'International Friday', texto: { es: 'Su noche internacional: brindis, bar completo y los food trucks sirviendo durante la fiesta.', en: 'Its international night: toasts, a full bar and the food trucks serving during the party.' } },
+    6: { nombre: 'Grandes Ligas', texto: { es: 'Su noche insignia: DJs y grupos invitados, 21+ con identificación y código de vestimenta estricto. Puertas desde las 9 PM.', en: 'Its signature night: guest DJs and groups, 21+ with ID and a strict dress code. Doors from 9 PM.' } }
+  };
+  var hoy = new Date();
+  var vista = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  var sel = null;
+  var porFecha = null; /* null = sin datos del sistema: se proyectan las noches semanales; objeto = eventos reales de MesaReady */
+  var mesEl = document.getElementById('cal-mes');
+  var detF = document.getElementById('cal-det-fecha');
+  var detN = document.getElementById('cal-det-nombre');
+  var detT = document.getElementById('cal-det-texto');
+  var btnPrev = document.getElementById('cal-prev');
+  var btnNext = document.getElementById('cal-next');
+  function L(){ return (typeof lang !== 'undefined' && lang === 'en') ? 'en' : 'es'; }
+  function fmtFecha(d){
+    var l = L(), dia = DIAS[l][(d.getDay() + 6) % 7];
+    if (l === 'en') return dia + ', ' + MESES.en[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+    return dia + ', ' + d.getDate() + ' de ' + MESES.es[d.getMonth()] + ' de ' + d.getFullYear();
+  }
+  function claveFecha(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function eventoDe(f){ if (porFecha) return porFecha[claveFecha(f)] || null; return EV[f.getDay()] || null; }
+  function detalle(d){
+    var l = L(), ev = eventoDe(d);
+    detF.textContent = fmtFecha(d) + ((ev && ev.hora) ? ' · ' + ev.hora : '');
+    if (ev) { detN.textContent = ev.nombre; detT.textContent = ev.texto[l]; }
+    else {
+      detN.textContent = (l === 'es') ? 'Sin noche de la casa' : 'No house night';
+      detT.textContent = (l === 'es') ? 'Esa noche no hay evento de la casa programado; el 809 abre en su horario regular.' : 'No house event is scheduled that night; 809 opens at its regular hours.';
+    }
+  }
+  function render(){
+    var l = L(), y = vista.getFullYear(), m = vista.getMonth();
+    var nombreMes = MESES[l][m];
+    mesEl.textContent = nombreMes.charAt(0).toUpperCase() + nombreMes.slice(1) + ' ' + y;
+    btnPrev.setAttribute('aria-label', (l === 'es') ? 'Mes anterior' : 'Previous month');
+    btnNext.setAttribute('aria-label', (l === 'es') ? 'Mes siguiente' : 'Next month');
+    var viejas = grid.querySelectorAll('.cal-dia');
+    for (var v = 0; v < viejas.length; v++) viejas[v].remove();
+    var inicio = (new Date(y, m, 1).getDay() + 6) % 7;
+    var diasMes = new Date(y, m + 1, 0).getDate();
+    var diasPrev = new Date(y, m, 0).getDate();
+    var total = Math.ceil((inicio + diasMes) / 7) * 7;
+    for (var i = 0; i < total; i++) {
+      var diaNum, fecha, fuera = false;
+      if (i < inicio) { diaNum = diasPrev - inicio + 1 + i; fecha = new Date(y, m - 1, diaNum); fuera = true; }
+      else if (i >= inicio + diasMes) { diaNum = i - (inicio + diasMes) + 1; fecha = new Date(y, m + 1, diaNum); fuera = true; }
+      else { diaNum = i - inicio + 1; fecha = new Date(y, m, diaNum); }
+      var ev = (!fuera) ? eventoDe(fecha) : null;
+      var cell = document.createElement(ev ? 'button' : 'div');
+      if (ev) cell.type = 'button';
+      cell.className = 'cal-dia' + (fuera ? ' fuera' : '') + (ev ? ' evento' : '');
+      var html = '<span class="num">' + diaNum + '</span>';
+      if (ev) html += '<span class="ev">' + ev.nombre + '</span>';
+      cell.innerHTML = html;
+      if (fecha.toDateString() === hoy.toDateString()) cell.classList.add('hoy');
+      if (sel && fecha.toDateString() === sel.toDateString()) cell.classList.add('sel');
+      if (ev) (function(f, c){ c.addEventListener('click', function(){ sel = f; render(); }); })(fecha, cell);
+      grid.appendChild(cell);
+    }
+    if (sel) detalle(sel);
+  }
+  function mover(delta){
+    vista = new Date(vista.getFullYear(), vista.getMonth() + delta, 1);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { render(); return; }
+    grid.style.opacity = '0';
+    setTimeout(function(){ render(); grid.style.opacity = '1'; }, 130);
+  }
+  btnPrev.addEventListener('click', function(){ mover(-1); });
+  btnNext.addEventListener('click', function(){ mover(1); });
+  if (typeof window.setLang === 'function') {
+    var setLangOriginal = window.setLang;
+    window.setLang = function(l){ setLangOriginal(l); render(); };
+  }
+  render();
+  /* La programación real manda: los eventos se leen de MesaReady (tenant 809-lounge).
+     Si la lectura falla, el calendario queda con la proyección de las noches semanales. */
+  if (window.fetch) {
+    fetch('https://mesaready.newageprosystem.com/api/pub/809-lounge/config')
+      .then(function(r){ if (!r.ok) throw new Error('config'); return r.json(); })
+      .then(function(cfg){
+        var mapa = {};
+        (cfg.events || []).forEach(function(e){
+          if (e && e.date && e.title) mapa[e.date] = { nombre: e.title, hora: e.time || '', texto: { es: e.description || '', en: e.description || '' } };
+        });
+        porFecha = mapa;
+        render();
+      })
+      .catch(function(){});
+  }
+})();
 </script>
 </body>
 </html>
