@@ -47,7 +47,8 @@ nav.menu a:hover{color:var(--texto)}
 .btn-dorado{background:var(--acento);color:var(--tinta);border:1px solid var(--acento)}
 .btn-idioma{background:transparent;border:1px solid var(--linea);color:var(--suave);padding:9px 14px;font-size:12px}
 .hero{position:relative;background:var(--fondo);overflow:hidden;height:calc(100svh - 58px);min-height:560px}
-.hero img.fondo{position:absolute;left:0;top:-80px;width:100%;height:calc(100% + 160px);object-fit:cover;object-position:center 30%;display:block;opacity:.92;will-change:transform}
+.hero img.fondo{position:absolute;left:0;top:-80px;width:100%;height:calc(100% + 160px);object-fit:cover;object-position:center 30%;display:block;opacity:.92;will-change:transform;transition:opacity .5s cubic-bezier(0.22,1,0.36,1)}
+.hero img.fondo.oculta{opacity:0}
 .hero-texto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(11,10,8,.85),rgba(11,10,8,.38) 55%,rgba(11,10,8,.28));padding:48px 0}
 .hero-caja{text-align:center}
 .etiqueta{color:var(--texto);font-weight:400;letter-spacing:4px;font-size:12px;text-transform:uppercase}
@@ -293,12 +294,21 @@ h2::after{border-top:none;height:2px;background:linear-gradient(90deg, var(--oro
 .cal-detalle .fecha{color:var(--oro-claro);letter-spacing:1.6px;font-size:12px;text-transform:uppercase;margin-bottom:6px}
 .cal-detalle h4{font-family:var(--fuente-titulo);font-size:22px;font-weight:600;margin:0 0 4px}
 .cal-detalle p{color:var(--suave);margin:0}
+.cal-det-img{flex:0 0 168px;width:168px;height:112px;object-fit:cover;border:1px solid var(--linea);display:block}
+.cal-det-img[hidden]{display:none}
+@media (max-width:640px){.cal-det-img{flex:1 1 100%;width:100%;height:170px}}
 .cal-resumen{margin:16px 0 0;padding:0;list-style:none;color:var(--suave)}
 .cal-resumen li{padding:3px 0}
 .cal-resumen strong{color:var(--texto)}
 .con-cal .cal-resumen{display:none}
 .cal-nota{margin-top:16px;color:var(--suave);font-size:14px}
 .cal-nota a{color:var(--oro-claro)}
+.cal-vistas{display:flex;gap:8px;flex:1 1 100%;margin-top:14px}
+.cal-vista{border:1px solid var(--linea);background:transparent;color:var(--suave);font:inherit;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;cursor:pointer;appearance:none;transition:border-color .25s cubic-bezier(0.22,1,0.36,1),color .25s cubic-bezier(0.22,1,0.36,1),background-color .25s cubic-bezier(0.22,1,0.36,1)}
+.cal-vista:hover{border-color:var(--acento);color:var(--texto)}
+.cal-vista.activa{background:var(--acento);border-color:var(--acento);color:var(--tinta)}
+.calendario.semana .cal-dia{min-height:118px}
+@media (max-width:640px){.calendario.semana .cal-dia{min-height:64px}}
 @media (max-width:640px){
   .cal-dia{min-height:52px;padding:4px 5px}
   .cal-dia .ev{display:none}
@@ -346,6 +356,7 @@ h2::after{border-top:none;height:2px;background:linear-gradient(90deg, var(--oro
 
 <div class="hero">
   <img class="fondo" src="imgs/lounge.webp" width="1200" height="904" alt="El lounge VIP del 809 de noche, con luces azules, pantallas y el logo 809 en los asientos">
+  <img class="fondo oculta" src="imgs/gal-casa.webp" width="600" height="800" alt="" aria-hidden="true">
   <div class="hero-texto">
     <div class="contenedor hero-caja">
       <div class="etiqueta" data-es="BAR · FOOD TRUCKS · MÚSICA EN VIVO · TAMPA" data-en="BAR · FOOD TRUCKS · LIVE MUSIC · TAMPA">BAR · FOOD TRUCKS · MÚSICA EN VIVO · TAMPA</div>
@@ -415,11 +426,15 @@ h2::after{border-top:none;height:2px;background:linear-gradient(90deg, var(--oro
     </div>
     <div class="calendario revela" id="calendario">
       <div class="cal-cab">
-        <h3 class="cal-titulo" data-es="Programación del mes" data-en="Monthly schedule">Programación del mes</h3>
+        <h3 class="cal-titulo" data-es="Programación" data-en="Schedule">Programación</h3>
         <div class="cal-nav">
           <button type="button" class="cal-btn" id="cal-prev" aria-label="Mes anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
           <div class="cal-mes" id="cal-mes">—</div>
           <button type="button" class="cal-btn" id="cal-next" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="cal-vistas" role="group" aria-label="Vista del calendario">
+          <button type="button" class="cal-vista activa" id="cal-vista-semana" data-es="Semana" data-en="Week">Semana</button>
+          <button type="button" class="cal-vista" id="cal-vista-mes" data-es="Mes completo" data-en="Full month">Mes completo</button>
         </div>
       </div>
       <div class="cal-grid" id="cal-grid">
@@ -432,6 +447,7 @@ h2::after{border-top:none;height:2px;background:linear-gradient(90deg, var(--oro
         <div class="cal-dow" data-es="Dom" data-en="Sun">Dom</div>
       </div>
       <div class="cal-detalle">
+        <img id="cal-det-img" class="cal-det-img" src="" alt="" hidden>
         <div class="txt">
           <div class="fecha" id="cal-det-fecha" data-es="Cada semana" data-en="Every week">Cada semana</div>
           <h4 id="cal-det-nombre" data-es="Las noches de la casa" data-en="The house nights">Las noches de la casa</h4>
@@ -768,9 +784,9 @@ try{ var s=localStorage.getItem('lang809'); if(s==='en'){ setLang('en'); } }catc
   // Parallax ligado al scroll (técnica del reel de frontendjoe, sin librerías): fondos y textos se mueven a distinta velocidad que la página
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var capasPx = [
-      {sec: document.querySelector('.hero'), img: document.querySelector('.hero img.fondo'), txt: document.querySelector('.hero .hero-texto'), viaje: 160, rezago: 44, modo: 'avance'},
+      {sec: document.querySelector('.hero'), imgs: Array.prototype.slice.call(document.querySelectorAll('.hero img.fondo')), txt: document.querySelector('.hero .hero-texto'), viaje: 160, rezago: 44, modo: 'avance'},
       {sec: document.querySelector('.banda-foto'), img: document.querySelector('.banda-foto img'), txt: document.querySelector('.banda-foto .velo'), viaje: 120, rezago: 26, modo: 'progreso'}
-    ].filter(function(c){ return c.sec && c.img; });
+    ].filter(function(c){ return c.sec && (c.img || (c.imgs && c.imgs.length)); });
     if (capasPx.length) {
       var tickPx = false;
       var pintaPx = function(){
@@ -782,7 +798,7 @@ try{ var s=localStorage.getItem('lang809'); if(s==='en'){ setLang('en'); } }catc
           var p;
           if (c.modo === 'avance') { p = Math.min(Math.max(-r.top / r.height, 0), 1); }
           else { p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1); }
-          c.img.style.transform = 'translateY(' + ((p - 0.5) * c.viaje).toFixed(1) + 'px)';
+          (c.imgs || [c.img]).forEach(function(im){ im.style.transform = 'translateY(' + ((p - 0.5) * c.viaje).toFixed(1) + 'px)'; });
           if (c.txt) c.txt.style.transform = 'translateY(' + (p * c.rezago).toFixed(1) + 'px)';
         });
       };
@@ -908,11 +924,15 @@ try{ var s=localStorage.getItem('lang809'); if(s==='en'){ setLang('en'); } }catc
   var hoy = new Date();
   var vista = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
   var sel = null;
+  var modo = 'semana'; /* el calendario abre en la semana actual; «Mes completo» muestra el mes entero */
+  var semana = null; /* lunes de la semana visible; se fija más abajo con lunesDe(hoy) */
   var porFecha = null; /* null = sin datos del sistema: se proyectan las noches semanales; objeto = eventos reales de MesaReady */
   var mesEl = document.getElementById('cal-mes');
   var detF = document.getElementById('cal-det-fecha');
   var detN = document.getElementById('cal-det-nombre');
   var detT = document.getElementById('cal-det-texto');
+  var detImg = document.getElementById('cal-det-img');
+  var cta = document.getElementById('cal-cta');
   var btnPrev = document.getElementById('cal-prev');
   var btnNext = document.getElementById('cal-next');
   function L(){ return (typeof lang !== 'undefined' && lang === 'en') ? 'en' : 'es'; }
@@ -923,23 +943,60 @@ try{ var s=localStorage.getItem('lang809'); if(s==='en'){ setLang('en'); } }catc
   }
   function claveFecha(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function eventoDe(f){ if (porFecha) return porFecha[claveFecha(f)] || null; return EV[f.getDay()] || null; }
+  function fmtPrecio(p){
+    var n = Number(p);
+    if (isNaN(n)) return '';
+    return '$' + ((n % 1) ? n.toFixed(2) : n);
+  }
   function detalle(d){
     var l = L(), ev = eventoDe(d);
     detF.textContent = fmtFecha(d) + ((ev && ev.hora) ? ' · ' + ev.hora : '');
+    if (ev && ev.img) { detImg.src = ev.img; detImg.alt = ev.nombre; detImg.hidden = false; }
+    else { detImg.hidden = true; detImg.removeAttribute('src'); detImg.alt = ''; }
+    if (ev && ev.ticket) {
+      cta.href = ev.ticket; cta.target = '_blank'; cta.rel = 'noopener';
+      cta.textContent = ((l === 'es') ? 'Reservar y pagar' : 'Reserve & pay') + ((ev.precio != null && ev.precio !== '') ? ' · ' + fmtPrecio(ev.precio) : '');
+    } else {
+      cta.href = 'tel:+18132845300'; cta.removeAttribute('target'); cta.removeAttribute('rel');
+      cta.textContent = (l === 'es') ? 'Reservar' : 'Reserve';
+    }
     if (ev) { detN.textContent = ev.nombre; detT.textContent = ev.texto[l]; }
     else {
       detN.textContent = (l === 'es') ? 'Sin noche de la casa' : 'No house night';
       detT.textContent = (l === 'es') ? 'Esa noche no hay evento de la casa programado; el 809 abre en su horario regular.' : 'No house event is scheduled that night; 809 opens at its regular hours.';
     }
   }
-  function render(){
+  function lunesDe(d){
+    var f = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return new Date(f.getFullYear(), f.getMonth(), f.getDate() - ((f.getDay() + 6) % 7));
+  }
+  semana = lunesDe(hoy);
+  var MESES_C = { es: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
+                  en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] };
+  function celda(fecha, fuera){
+    var ev = (!fuera) ? eventoDe(fecha) : null;
+    var cell = document.createElement(ev ? 'button' : 'div');
+    if (ev) cell.type = 'button';
+    cell.className = 'cal-dia' + (fuera ? ' fuera' : '') + (ev ? ' evento' : '');
+    var html = '<span class="num">' + fecha.getDate() + '</span>';
+    if (ev) html += '<span class="ev">' + ev.nombre + '</span>';
+    cell.innerHTML = html;
+    if (fecha.toDateString() === hoy.toDateString()) cell.classList.add('hoy');
+    if (sel && fecha.toDateString() === sel.toDateString()) cell.classList.add('sel');
+    if (ev) (function(f, c){ c.addEventListener('click', function(){ sel = f; render(); }); })(fecha, cell);
+    return cell;
+  }
+  function limpiarDias(){
+    var viejas = grid.querySelectorAll('.cal-dia');
+    for (var v = 0; v < viejas.length; v++) viejas[v].remove();
+  }
+  function renderMes(){
     var l = L(), y = vista.getFullYear(), m = vista.getMonth();
     var nombreMes = MESES[l][m];
     mesEl.textContent = nombreMes.charAt(0).toUpperCase() + nombreMes.slice(1) + ' ' + y;
     btnPrev.setAttribute('aria-label', (l === 'es') ? 'Mes anterior' : 'Previous month');
     btnNext.setAttribute('aria-label', (l === 'es') ? 'Mes siguiente' : 'Next month');
-    var viejas = grid.querySelectorAll('.cal-dia');
-    for (var v = 0; v < viejas.length; v++) viejas[v].remove();
+    limpiarDias();
     var inicio = (new Date(y, m, 1).getDay() + 6) % 7;
     var diasMes = new Date(y, m + 1, 0).getDate();
     var diasPrev = new Date(y, m, 0).getDate();
@@ -949,22 +1006,36 @@ try{ var s=localStorage.getItem('lang809'); if(s==='en'){ setLang('en'); } }catc
       if (i < inicio) { diaNum = diasPrev - inicio + 1 + i; fecha = new Date(y, m - 1, diaNum); fuera = true; }
       else if (i >= inicio + diasMes) { diaNum = i - (inicio + diasMes) + 1; fecha = new Date(y, m + 1, diaNum); fuera = true; }
       else { diaNum = i - inicio + 1; fecha = new Date(y, m, diaNum); }
-      var ev = (!fuera) ? eventoDe(fecha) : null;
-      var cell = document.createElement(ev ? 'button' : 'div');
-      if (ev) cell.type = 'button';
-      cell.className = 'cal-dia' + (fuera ? ' fuera' : '') + (ev ? ' evento' : '');
-      var html = '<span class="num">' + diaNum + '</span>';
-      if (ev) html += '<span class="ev">' + ev.nombre + '</span>';
-      cell.innerHTML = html;
-      if (fecha.toDateString() === hoy.toDateString()) cell.classList.add('hoy');
-      if (sel && fecha.toDateString() === sel.toDateString()) cell.classList.add('sel');
-      if (ev) (function(f, c){ c.addEventListener('click', function(){ sel = f; render(); }); })(fecha, cell);
-      grid.appendChild(cell);
+      grid.appendChild(celda(fecha, fuera));
     }
     if (sel) detalle(sel);
   }
+  function renderSemana(){
+    var l = L(), mc = MESES_C[l];
+    var fin = new Date(semana.getFullYear(), semana.getMonth(), semana.getDate() + 6);
+    var rango;
+    if (semana.getMonth() === fin.getMonth() && semana.getFullYear() === fin.getFullYear()) {
+      rango = (l === 'en')
+        ? mc[semana.getMonth()] + ' ' + semana.getDate() + ' – ' + fin.getDate() + ', ' + fin.getFullYear()
+        : semana.getDate() + ' – ' + fin.getDate() + ' ' + mc[fin.getMonth()] + ' ' + fin.getFullYear();
+    } else {
+      rango = (l === 'en')
+        ? mc[semana.getMonth()] + ' ' + semana.getDate() + ' – ' + mc[fin.getMonth()] + ' ' + fin.getDate() + ', ' + fin.getFullYear()
+        : semana.getDate() + ' ' + mc[semana.getMonth()] + ' – ' + fin.getDate() + ' ' + mc[fin.getMonth()] + ' ' + fin.getFullYear();
+    }
+    mesEl.textContent = rango;
+    btnPrev.setAttribute('aria-label', (l === 'es') ? 'Semana anterior' : 'Previous week');
+    btnNext.setAttribute('aria-label', (l === 'es') ? 'Semana siguiente' : 'Next week');
+    limpiarDias();
+    for (var i = 0; i < 7; i++) {
+      grid.appendChild(celda(new Date(semana.getFullYear(), semana.getMonth(), semana.getDate() + i), false));
+    }
+    if (sel) detalle(sel);
+  }
+  function render(){ if (modo === 'semana') renderSemana(); else renderMes(); }
   function mover(delta){
-    vista = new Date(vista.getFullYear(), vista.getMonth() + delta, 1);
+    if (modo === 'semana') { semana = new Date(semana.getFullYear(), semana.getMonth(), semana.getDate() + delta * 7); }
+    else { vista = new Date(vista.getFullYear(), vista.getMonth() + delta, 1); }
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) { render(); return; }
     grid.style.opacity = '0';
@@ -972,6 +1043,19 @@ try{ var s=localStorage.getItem('lang809'); if(s==='en'){ setLang('en'); } }catc
   }
   btnPrev.addEventListener('click', function(){ mover(-1); });
   btnNext.addEventListener('click', function(){ mover(1); });
+  var btnSemana = document.getElementById('cal-vista-semana');
+  var btnMes = document.getElementById('cal-vista-mes');
+  function fijarModo(nuevo){
+    if (modo === nuevo) return;
+    modo = nuevo;
+    wrap.classList.toggle('semana', modo === 'semana');
+    if (btnSemana) btnSemana.classList.toggle('activa', modo === 'semana');
+    if (btnMes) btnMes.classList.toggle('activa', modo === 'mes');
+    render();
+  }
+  if (btnSemana) btnSemana.addEventListener('click', function(){ fijarModo('semana'); });
+  if (btnMes) btnMes.addEventListener('click', function(){ fijarModo('mes'); });
+  wrap.classList.add('semana');
   if (typeof window.setLang === 'function') {
     var setLangOriginal = window.setLang;
     window.setLang = function(l){ setLangOriginal(l); render(); };
@@ -985,7 +1069,7 @@ try{ var s=localStorage.getItem('lang809'); if(s==='en'){ setLang('en'); } }catc
       .then(function(cfg){
         var mapa = {};
         (cfg.events || []).forEach(function(e){
-          if (e && e.date && e.title) mapa[e.date] = { nombre: e.title, hora: e.time || '', texto: { es: e.description || '', en: e.description || '' } };
+          if (e && e.date && e.title) mapa[e.date] = { nombre: e.title, hora: e.time || '', img: e.image || '', precio: (e.price == null ? null : e.price), ticket: e.ticketUrl || '', texto: { es: e.description || '', en: e.description || '' } };
         });
         porFecha = mapa;
         render();
@@ -993,6 +1077,41 @@ try{ var s=localStorage.getItem('lang809'); if(s==='en'){ setLang('en'); } }catc
       .catch(function(){});
   }
 })();
+
+  // Banner principal: la imagen cambia cada 5 segundos con fundido suave (las dos capas comparten el parallax)
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var capas = Array.prototype.slice.call(document.querySelectorAll('.hero img.fondo'));
+    if (capas.length < 2) return;
+    var fotos = [
+      {src: 'imgs/lounge.webp', pos: 'center 30%'},
+      {src: 'imgs/gal-casa.webp', pos: 'center 40%'},
+      {src: 'imgs/gal-salon.webp', pos: 'center 35%'},
+      {src: 'imgs/gal-barra.webp', pos: 'center 35%'},
+      {src: 'imgs/gal-billar.webp', pos: 'center 45%'},
+      {src: 'imgs/gal-escenario.webp', pos: 'center 40%'},
+      {src: 'imgs/gal-rincon.webp', pos: 'center 22%'}
+    ];
+    fotos.forEach(function(f){ var i = new Image(); i.src = f.src; });
+    var frente = 0, actual = 0, cambiando = false;
+    function siguiente(){
+      if (document.hidden || cambiando) return;
+      cambiando = true;
+      var sig = (actual + 1) % fotos.length;
+      var entrante = capas[1 - frente], saliente = capas[frente];
+      var precarga = new Image();
+      precarga.onload = function(){
+        entrante.src = fotos[sig].src;
+        entrante.style.objectPosition = fotos[sig].pos;
+        entrante.classList.remove('oculta');
+        saliente.classList.add('oculta');
+        frente = 1 - frente; actual = sig; cambiando = false;
+      };
+      precarga.onerror = function(){ cambiando = false; };
+      precarga.src = fotos[sig].src;
+    }
+    setInterval(siguiente, 5000);
+  })();
 </script>
 </body>
 </html>
