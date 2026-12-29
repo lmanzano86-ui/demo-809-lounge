@@ -260,17 +260,23 @@ body{background:radial-gradient(1100px 520px at 50% -8%, rgba(212,175,55,.08), r
 
 /* Mármol negro con vetas doradas — el material real del 809 (su tarjeta y las paredes del restaurante), a pedido de Lester */
 body{background:var(--fondo)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1100px 520px at 50% -8%, rgba(212,175,55,.07), rgba(212,175,55,0) 60%),radial-gradient(900px 480px at 88% 108%, rgba(212,175,55,.045), rgba(212,175,55,0) 60%),linear-gradient(rgba(11,10,8,.91), rgba(11,10,8,.95)),url(imgs/marmol.webp) center/cover no-repeat}
-.banda,.oscura{background:linear-gradient(rgba(23,19,11,.90), rgba(23,19,11,.93)),url(imgs/marmol.webp) center/cover}
-.banner{background:linear-gradient(rgba(23,19,11,.88), rgba(23,19,11,.92)),url(imgs/marmol.webp) center/cover}
-.galeria figure{background:linear-gradient(rgba(23,19,11,.90), rgba(23,19,11,.93)),url(imgs/marmol.webp) center/cover}
-.pantalla-menu{background:linear-gradient(rgba(11,10,8,.87), rgba(11,10,8,.91)),url(imgs/marmol.webp) center/cover}
-.pm-nav{background:linear-gradient(rgba(11,10,8,.93), rgba(11,10,8,.93)),url(imgs/marmol.webp) center/cover}
-footer{background:linear-gradient(rgba(11,10,8,.93), rgba(11,10,8,.96)),url(imgs/marmol.webp) center/cover}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1100px 520px at 50% -8%, rgba(212,175,55,.07), rgba(212,175,55,0) 60%),radial-gradient(900px 480px at 88% 108%, rgba(212,175,55,.045), rgba(212,175,55,0) 60%),linear-gradient(rgba(11,10,8,.91), rgba(11,10,8,.95)),url(imgs/marmol-real.webp) center/cover no-repeat}
+.banda,.oscura{background:linear-gradient(rgba(23,19,11,.90), rgba(23,19,11,.93)),url(imgs/marmol-real.webp) center/cover}
+.banner{background:linear-gradient(rgba(23,19,11,.88), rgba(23,19,11,.92)),url(imgs/marmol-real.webp) center/cover}
+.galeria figure{background:linear-gradient(rgba(23,19,11,.90), rgba(23,19,11,.93)),url(imgs/marmol-real.webp) center/cover}
+.pantalla-menu{background:linear-gradient(rgba(11,10,8,.87), rgba(11,10,8,.91)),url(imgs/marmol-real.webp) center/cover}
+/* Panel de lectura del Menú: velo oscuro translúcido y letras reforzadas sobre el mármol (elegido por Lester 2026-12-29) */
+.pm-contenido .contenedor{background:rgba(8,7,5,.58);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(165,133,76,.4);border-radius:8px;margin:20px auto 44px;padding:34px 38px 46px}
+.pm-contenido .sub{color:#E7DCC2}
+.pm-contenido .plato span:first-child{color:#F6EFDF;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+.pm-contenido .precio{color:#EAC95C;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+.pm-contenido p{color:#D9CFB6}
+.pm-nav{background:linear-gradient(rgba(11,10,8,.93), rgba(11,10,8,.93)),url(imgs/marmol-real.webp) center/cover}
+footer{background:linear-gradient(rgba(11,10,8,.93), rgba(11,10,8,.96)),url(imgs/marmol-real.webp) center/cover}
 h2::after{border-top:none;height:2px;background:linear-gradient(90deg, var(--oro-claro), var(--acento) 55%, rgba(212,175,55,0))}
 
 /* Calendario «Programación del mes» — las noches de la casa en el calendario, con reserva */
-.calendario{margin-top:44px;border:1px solid var(--linea);background:linear-gradient(rgba(23,19,11,.88), rgba(23,19,11,.92)),url(imgs/marmol.webp) center/cover;padding:var(--espacio-tarjeta)}
+.calendario{margin-top:44px;border:1px solid var(--linea);background:linear-gradient(rgba(23,19,11,.88), rgba(23,19,11,.92)),url(imgs/marmol-real.webp) center/cover;padding:var(--espacio-tarjeta)}
 .cal-cab{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .cal-titulo{font-family:var(--fuente-titulo);font-weight:600;font-size:26px;margin:0}
 .cal-nav{display:flex;align-items:center;gap:12px}
